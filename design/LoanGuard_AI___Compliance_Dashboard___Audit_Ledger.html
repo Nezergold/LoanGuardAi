@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanGuard AI — Compliance Dashboard &amp; Audit Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .drawer-panel { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .kpi-card { transform-style: preserve-3d; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
+    .kpi-card:hover { transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-20px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(60px) scale(1); opacity: 0.7; } 100% { transform: translateY(66px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .kpi-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:&#39;FILL&#39; 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Dashboard</a>
+        <a href="../lg-v4-assistant/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">AI &amp; Rights</a>
+        <a href="../lg-v4-auth-settings/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Account &amp; Privacy</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-analyzer/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>New Contract Audit</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Executive Header + Synchronized Sovereign Shield Visual -->
+    <div class="relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-espresso-dark text-amber-50 rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-900/40">
+      <div class="pointer-events-none absolute left-1/2 top-3 w-24 h-24 hidden lg:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-3 h-4.5 rounded-full bg-gradient-to-b from-amber-200/80 to-amber-500/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-4 w-14 h-5 rounded-full border border-amber-300/40"></div>
+      </div>
+      <div class="lg:col-span-8 space-y-3">
+        <span class="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold">Phase 3 • RegTech Command Ledger</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Compliance Dashboard &amp; Contract Comparison</h1>
+        <p class="text-sm text-amber-100/80 max-w-2xl">
+          Track audited loan agreements across Nigeria, Zambia, and Zimbabwe, monitor watchlist term changes, and compare up to three contracts side by side.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button onclick="filterMarket(&#39;ALL&#39;)" id="mALL" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-espresso-dark">All Markets</button>
+          <button onclick="filterMarket(&#39;NG FCCPC&#39;)" id="mNG" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">NG FCCPC</button>
+          <button onclick="filterMarket(&#39;ZM BOZ&#39;)" id="mZM" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">ZM BOZ</button>
+          <button onclick="filterMarket(&#39;ZW RBZ&#39;)" id="mZW" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">ZW RBZ</button>
+        </div>
+      </div>
+      <div class="lg:col-span-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB25KGmhhqQbbQzBNOvFTtIiAF4tUuAnwYcMHt2oj3C1ksz7Jflxeu4VNs1rrYnCUpVQr5KkkTxfVztgjdNx_loCX2hrNqs5UnahKfr2JlKRzGAhhYTGKobPrVjSTjUyID1rMlmobYYrqrI_ILxUGRbGai_uB25y9sihLHnkXvoUrow48uKKXpzC_orBnE7D2uyEI_ex4QNP633ZhfO_hT3SQjf7niRjNUY0tXpUvwfITiJYKCCNByWnvg" alt="Sovereign Shield and smart compliance card" class="w-full h-44 object-cover rounded-2xl border border-amber-400/30 shadow-lg" data-stitch-original-src="d8bf51d374ad608c===../../images/lg_shield_visual.jpg">
+      </div>
+    </div>
+
+    <!-- 4-KPI Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kpi-card bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Audited Contracts</p>
+        <p id="kpiCount" class="font-display font-extrabold text-3xl text-espresso mt-1">3</p>
+      </div>
+      <div class="kpi-card bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">High-Risk Flagged</p>
+        <p id="kpiHigh" class="font-display font-extrabold text-3xl text-risk-high mt-1">1</p>
+      </div>
+      <div class="kpi-card bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Mean Effective APR</p>
+        <p id="kpiApr" class="font-display font-extrabold text-3xl text-caramel mt-1">129%</p>
+      </div>
+      <div class="kpi-card bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Watchlist Alerts</p>
+        <p class="font-display font-extrabold text-3xl text-emerald-700 mt-1">Active</p>
+      </div>
+    </div>
+
+    <!-- Forensic Audit Ledger -->
+    <div class="bg-sand-card border border-sand-border rounded-2xl overflow-hidden shadow-sm">
+      <div class="px-6 py-4 bg-sand-elevated border-b border-sand-border flex items-center justify-between">
+        <h2 class="font-display font-bold text-base text-espresso">Forensic Audit Ledger</h2>
+        <span class="text-xs font-mono text-espresso-muted">Select up to 3 to compare • Click Inspect for drawer</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-sand-border bg-sand-canvas/60 text-xs font-mono uppercase text-espresso-muted">
+              <th class="py-3 px-4">Compare</th>
+              <th class="py-3 px-4">Lender</th>
+              <th class="py-3 px-4">Jurisdiction</th>
+              <th class="py-3 px-4">Effective APR</th>
+              <th class="py-3 px-4">Tenor</th>
+              <th class="py-3 px-4">Risk Verdict</th>
+              <th class="py-3 px-6 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody" class="divide-y divide-sand-border"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Compare Strip -->
+    <section id="compareStrip" class="bg-sand-elevated border border-sand-border rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-sm text-espresso">Side-by-Side Contract Comparison</h3>
+        <span id="compareCount" class="text-xs font-mono text-caramel font-semibold">2 of 3 selected</span>
+      </div>
+      <div id="compareGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Forensic Detail Drawer -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-espresso-dark/40 backdrop-blur-xs hidden"></div>
+  <aside id="forensicDrawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-sand-card border-l border-sand-border shadow-2xl translate-x-full flex flex-col justify-between p-6">
+    <div class="space-y-5 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-sand-border pb-4">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-caramel font-semibold">Forensic Clause Summary</span>
+          <h3 id="drLender" class="font-display font-extrabold text-lg text-espresso mt-0.5">QuickCash Micro-Credit Ltd</h3>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="p-1.5 rounded-lg bg-sand-elevated hover:bg-sand-border text-espresso">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3 rounded-xl bg-sand-elevated border border-sand-border">
+          <p class="text-[10px] font-mono uppercase text-espresso-muted">APR</p>
+          <p id="drApr" class="font-display font-bold text-base text-caramel mt-0.5">245%</p>
+        </div>
+        <div class="p-3 rounded-xl bg-sand-elevated border border-sand-border">
+          <p class="text-[10px] font-mono uppercase text-espresso-muted">Tenor</p>
+          <p id="drTenor" class="font-display font-bold text-base text-espresso mt-0.5">7d</p>
+        </div>
+        <div class="p-3 rounded-xl bg-sand-elevated border border-sand-border">
+          <p class="text-[10px] font-mono uppercase text-espresso-muted">Score</p>
+          <p id="drScore" class="font-display font-bold text-base text-risk-high mt-0.5">86/100</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Detected Statutory Flags</p>
+        <p id="drFlags" class="p-4 rounded-xl bg-white border border-sand-border text-xs leading-relaxed text-espresso-dark"></p>
+      </div>
+    </div>
+    <div class="pt-4 border-t border-sand-border flex gap-3">
+      <a href="../lg-v4-analyzer/index.html" class="flex-1 text-center py-2.5 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold">Open in Analyzer</a>
+      <button type="button" onclick="closeDrawer()" class="px-4 py-2.5 rounded-xl border border-sand-border bg-sand-elevated text-xs font-semibold text-espresso">Close</button>
+    </div>
+  </aside>
+
+  <script>
+    const contracts = [
+      { id: 0, lender: 'QuickCash Micro-Credit Ltd', jur: 'NG FCCPC', apr: 245, tenor: '7d', score: 86, tier: 'HIGH', flags: '15% upfront origination fee, 7-day tenor, phone contact-list access, and employer notification clause.' },
+      { id: 1, lender: 'Lusaka Bridge Capital', jur: 'ZM BOZ', apr: 98, tenor: '30d', score: 48, tier: 'MEDIUM', flags: '4% processing fee and 1% late penalty; SMS reminders restricted to borrower only.' },
+      { id: 2, lender: 'Harare SME Sovereign Trust', jur: 'ZW RBZ', apr: 45, tenor: '90d', score: 18, tier: 'LOW', flags: 'Zero upfront deductions, 7-day cooling-off window, and full statutory disclosure.' }
+    ];
+    let selectedIds = [0, 1];
+
+    function toggleCompare(id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter(x => x !== id);
+      } else if (selectedIds.length < 3) {
+        selectedIds.push(id);
+      }
+      renderCompare();
+    }
+    function renderCompare() {
+      document.getElementById('compareCount').textContent = `${selectedIds.length} of 3 selected`;
+      document.getElementById('compareGrid').innerHTML = selectedIds.map(id => {
+        const c = contracts.find(x => x.id === id);
+        return `<div class="p-4 rounded-xl bg-sand-card border border-sand-border space-y-1.5 text-xs"><div class="flex justify-between font-bold text-espresso"><span>${c.lender}</span><span class="text-caramel">${c.score}/100</span></div><p class="font-mono text-[11px] text-espresso-muted">${c.jur} • ${c.apr}% APR • ${c.tenor}</p><p class="text-espresso-medium">${c.flags}</p></div>`;
+      }).join('') || '<p class="text-xs text-espresso-muted">Check any contract above to compare side by side.</p>';
+    }
+    function openDrawer(id) {
+      const c = contracts.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('drLender').textContent = c.lender;
+      document.getElementById('drApr').textContent = c.apr + '%';
+      document.getElementById('drTenor').textContent = c.tenor;
+      document.getElementById('drScore').textContent = c.score + '/100';
+      document.getElementById('drFlags').textContent = c.flags;
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('forensicDrawer').classList.remove('translate-x-full');
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('forensicDrawer').classList.add('translate-x-full');
+    }
+    function filterMarket(m) {
+      ['ALL', 'NG FCCPC', 'ZM BOZ', 'ZW RBZ'].forEach(k => {
+        const id = k === 'ALL' ? 'mALL' : 'm' + k.slice(0, 2);
+        document.getElementById(id).className = k === m
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-espresso-dark'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20';
+      });
+      const list = m === 'ALL' ? contracts : contracts.filter(c => c.jur === m);
+      document.getElementById('kpiCount').textContent = list.length;
+      document.getElementById('kpiHigh').textContent = list.filter(c => c.tier === 'HIGH').length;
+      document.getElementById('kpiApr').textContent = (list.length ? Math.round(list.reduce((a, b) => a + b.apr, 0) / list.length) : 0) + '%';
+      document.getElementById('ledgerBody').innerHTML = list.map(c => {
+        const cls = c.tier === 'HIGH' ? 'bg-risk-high-bg text-risk-high border-red-200' : c.tier === 'MEDIUM' ? 'bg-risk-medium-bg text-amber-700 border-amber-200' : 'bg-risk-low-bg text-emerald-700 border-emerald-200';
+        const checked = selectedIds.includes(c.id) ? 'checked' : '';
+        return `<tr class="hover:bg-sand-elevated/50"><td class="py-3.5 px-4"><input type="checkbox" ${checked} onchange="toggleCompare(${c.id})" class="rounded text-caramel" /></td><td class="py-3.5 px-4 font-semibold text-espresso">${c.lender}</td><td class="py-3.5 px-4 font-mono text-xs text-caramel">${c.jur}</td><td class="py-3.5 px-4 font-mono font-bold">${c.apr}%</td><td class="py-3.5 px-4">${c.tenor}</td><td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${c.score}/100 • ${c.tier}</span></td><td class="py-3.5 px-6 text-right"><button type="button" onclick="openDrawer(${c.id})" class="text-xs font-semibold text-caramel hover:underline">Inspect</button></td></tr>`;
+      }).join('');
+    }
+    filterMarket('ALL');
+    renderCompare();
+  </script>
+
+
+</body></html>

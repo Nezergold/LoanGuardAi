@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanGuard AI — Regulator Insights &amp; Risk Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d:hover { transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px); }
+    @keyframes dropFall {
+      0% { transform: translateY(-20px) scale(0.75); opacity: 0; }
+      25% { opacity: 0.85; }
+      85% { transform: translateY(62px) scale(1); opacity: 0.7; }
+      100% { transform: translateY(68px) scale(0.4); opacity: 0; }
+    }
+    @keyframes rippleExpand {
+      0% { transform: scale(0.35); opacity: 0.6; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    @keyframes syncOrbit {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    .bar-grow { transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-insights/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Insights</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Dashboard</a>
+        <a href="../lg-v4-help-faq/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Help &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-dashboard/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Audit Ledger</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Dark Espresso 3D Insights Header with Water Drop Ripple -->
+    <section class="card-3d relative overflow-hidden bg-espresso-dark text-amber-50 rounded-3xl p-7 sm:p-10 shadow-xl border border-amber-900/40 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="pointer-events-none absolute right-8 top-4 w-28 h-28 hidden sm:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-3 h-4.5 rounded-full bg-gradient-to-b from-amber-200/80 to-amber-500/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-4 w-16 h-6 rounded-full border border-amber-300/45"></div>
+      </div>
+      <div class="space-y-2 max-w-2xl relative z-10">
+        <span class="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold">Anonymised RegTech Signals • Min 10 Records</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Market Risk Insights &amp; Clause Trends</h1>
+        <p class="text-sm text-amber-100/80">Aggregated, privacy-safe indicators across digital credit markets in Nigeria, Zambia, and Zimbabwe.</p>
+      </div>
+      <div class="flex gap-2 relative z-10">
+        <button type="button" onclick="setPeriod('30d')" id="p30" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-espresso-dark">Last 30 Days</button>
+        <button type="button" onclick="setPeriod('90d')" id="p90" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">Last 90 Days</button>
+      </div>
+    </section>
+
+    <!-- 3D KPI Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div class="card-3d bg-sand-card border border-sand-border rounded-2xl p-6 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Most Flagged Clause</p>
+        <p id="insTop" class="font-display font-extrabold text-2xl text-caramel mt-1">Upfront Fee Deduction</p>
+        <p class="text-xs text-espresso-medium mt-1">Appears in 64% of high-risk checks</p>
+      </div>
+      <div class="card-3d bg-sand-card border border-sand-border rounded-2xl p-6 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Contact-List Requests</p>
+        <p id="insContacts" class="font-display font-extrabold text-2xl text-risk-high mt-1">52%</p>
+        <p class="text-xs text-espresso-medium mt-1">Down 6% after FCCPC enforcement</p>
+      </div>
+      <div class="card-3d bg-sand-card border border-sand-border rounded-2xl p-6 shadow-sm">
+        <p class="text-xs font-mono uppercase text-espresso-muted">Median Safe Tenor</p>
+        <p id="insTenor" class="font-display font-extrabold text-2xl text-emerald-700 mt-1">45 Days</p>
+        <p class="text-xs text-espresso-medium mt-1">Compliant tier benchmark</p>
+      </div>
+    </div>
+
+    <!-- Top Flagged Categories + Market Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section class="lg:col-span-7 bg-sand-card border border-sand-border rounded-3xl p-6 sm:p-7 shadow-sm space-y-5">
+        <h2 class="font-display font-bold text-lg text-espresso">Top Flagged Risk Categories</h2>
+        <div class="space-y-4 text-xs">
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Hidden Upfront Deductions</span><span id="b1t" class="font-mono font-bold text-caramel">64%</span></div><div class="h-2.5 rounded-full bg-sand-elevated overflow-hidden"><div id="b1" class="bar-grow h-full bg-caramel rounded-full" style="width:64%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Phonebook &amp; SMS Access</span><span id="b2t" class="font-mono font-bold text-risk-high">52%</span></div><div class="h-2.5 rounded-full bg-sand-elevated overflow-hidden"><div id="b2" class="bar-grow h-full bg-risk-high rounded-full" style="width:52%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Short 7-Day Tenor Traps</span><span id="b3t" class="font-mono font-bold text-amber-700">41%</span></div><div class="h-2.5 rounded-full bg-sand-elevated overflow-hidden"><div id="b3" class="bar-grow h-full bg-risk-medium rounded-full" style="width:41%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">No Cooling-Off Window</span><span id="b4t" class="font-mono font-bold text-espresso">33%</span></div><div class="h-2.5 rounded-full bg-sand-elevated overflow-hidden"><div id="b4" class="bar-grow h-full bg-espresso rounded-full" style="width:33%"></div></div></div>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 bg-sand-elevated border border-sand-border rounded-3xl p-6 sm:p-7 shadow-sm space-y-4">
+        <h2 class="font-display font-bold text-lg text-espresso">Regional Share (Anonymised)</h2>
+        <div class="space-y-3 text-xs">
+          <div class="p-4 rounded-2xl bg-sand-card border border-sand-border flex items-center justify-between"><span class="font-bold text-espresso">Nigeria • FCCPC</span><span class="font-mono font-bold text-caramel">58%</span></div>
+          <div class="p-4 rounded-2xl bg-sand-card border border-sand-border flex items-center justify-between"><span class="font-bold text-espresso">Zambia • BOZ</span><span class="font-mono font-bold text-caramel">24%</span></div>
+          <div class="p-4 rounded-2xl bg-sand-card border border-sand-border flex items-center justify-between"><span class="font-bold text-espresso">Zimbabwe • RBZ</span><span class="font-mono font-bold text-caramel">18%</span></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    function setPeriod(p) {
+      document.getElementById('p30').className = p === '30d' ? 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-espresso-dark' : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20';
+      document.getElementById('p90').className = p === '90d' ? 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-espresso-dark' : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20';
+      const vals = p === '30d' ? [64, 52, 41, 33, '52%', '45 Days'] : [69, 58, 46, 37, '58%', '30 Days'];
+      ['b1', 'b2', 'b3', 'b4'].forEach((id, i) => {
+        document.getElementById(id).style.width = vals[i] + '%';
+        document.getElementById(id + 't').textContent = vals[i] + '%';
+      });
+      document.getElementById('insContacts').textContent = vals[4];
+      document.getElementById('insTenor').textContent = vals[5];
+    }
+  </script>
+</body>
+</html>

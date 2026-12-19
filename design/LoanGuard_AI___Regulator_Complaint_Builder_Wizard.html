@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanGuard AI — Regulator Complaint Builder Wizard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d:hover { transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-18px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(52px) scale(1); opacity: 0.7; } 100% { transform: translateY(58px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-lender-registry/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Lender Check</a>
+        <a href="../lg-v4-complaint-wizard/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Complaint Wizard</a>
+        <a href="../lg-v4-assistant/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">AI &amp; Rights</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-dashboard/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Audit Ledger</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Stepper Header -->
+    <div class="card-3d relative overflow-hidden bg-sand-card border border-sand-border rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="pointer-events-none absolute left-1/2 top-2 w-20 h-20 hidden lg:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-2.5 h-3.5 rounded-full bg-gradient-to-b from-amber-300/75 to-caramel/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-2 w-12 h-4 rounded-full border border-caramel/35"></div>
+      </div>
+      <div class="space-y-1.5">
+        <span class="text-xs font-mono uppercase tracking-wider text-caramel font-semibold">Auto-Redacted Regulator Filing</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso">Complaint Builder Wizard</h1>
+        <p class="text-sm text-espresso-medium">Prepare a factual, PII-redacted complaint draft. You choose whether and when to send it.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-caramel text-white">1. Regulator</span>
+        <span class="text-espresso-muted">→</span>
+        <span class="px-3 py-1.5 rounded-full bg-sand-elevated border border-sand-border text-espresso">2. Evidence</span>
+        <span class="text-espresso-muted">→</span>
+        <span class="px-3 py-1.5 rounded-full bg-sand-elevated border border-sand-border text-espresso">3. Export Draft</span>
+      </div>
+    </div>
+
+    <!-- Two-Column Interactive Builder -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Guided Inputs -->
+      <section class="lg:col-span-6 bg-sand-card border border-sand-border rounded-3xl p-6 sm:p-7 space-y-5 shadow-sm">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-medium mb-2">Step 1 • Select Target Regulator</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="setReg('FCCPC (Nigeria)', 'complaints@fccpc.gov.ng')" id="rNg" class="p-3 rounded-xl border-2 border-caramel bg-sand-elevated text-left text-xs font-bold text-espresso transition-colors">FCCPC<span class="block font-normal text-espresso-muted mt-0.5">Nigeria</span></button>
+            <button type="button" onclick="setReg('BOZ (Zambia)', 'complaints@boz.zm')" id="rZm" class="p-3 rounded-xl border border-sand-border bg-white text-left text-xs font-bold text-espresso hover:border-caramel/50 transition-colors">BOZ<span class="block font-normal text-espresso-muted mt-0.5">Zambia</span></button>
+            <button type="button" onclick="setReg('RBZ (Zimbabwe)', 'complaints@rbz.co.zw')" id="rZw" class="p-3 rounded-xl border border-sand-border bg-white text-left text-xs font-bold text-espresso hover:border-caramel/50 transition-colors">RBZ<span class="block font-normal text-espresso-muted mt-0.5">Zimbabwe</span></button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold text-espresso-medium">Step 2 • Lender &amp; Observed Facts</label>
+          <input id="wizLender" type="text" oninput="buildDraft()" value="QuickCash Micro-Credit Ltd" class="w-full rounded-xl border-sand-border bg-white text-sm text-espresso" placeholder="Lender or app name" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="addFact('Upfront fee was deducted before payout.')" class="px-2.5 py-1 rounded-full bg-sand-elevated hover:bg-caramel-soft border border-sand-border text-[11px] font-medium text-espresso">+ Upfront fee</button>
+            <button type="button" onclick="addFact('App requested access to phone contacts and SMS logs.')" class="px-2.5 py-1 rounded-full bg-sand-elevated hover:bg-caramel-soft border border-sand-border text-[11px] font-medium text-espresso">+ Contact access</button>
+            <button type="button" onclick="addFact('Third-party recovery messages were sent to saved contacts.')" class="px-2.5 py-1 rounded-full bg-sand-elevated hover:bg-caramel-soft border border-sand-border text-[11px] font-medium text-espresso">+ Third-party calls</button>
+          </div>
+          <textarea id="wizNotes" rows="4" oninput="buildDraft()" class="w-full rounded-xl border-sand-border bg-white text-xs text-espresso leading-relaxed">Lender deducted 15% upfront on a 7-day loan and requested phone contact-list access. Support called +234 803 555 0192 and emailed adaeze@mail.com with third-party threats.</textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-espresso-medium mb-2">Evidence Checklist</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sand-elevated border border-sand-border cursor-pointer"><input id="evTerms" type="checkbox" checked onchange="buildDraft()" class="rounded text-caramel" /> Marked contract excerpt</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sand-elevated border border-sand-border cursor-pointer"><input id="evPerms" type="checkbox" checked onchange="buildDraft()" class="rounded text-caramel" /> App permission screenshot</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sand-elevated border border-sand-border cursor-pointer"><input id="evReceipt" type="checkbox" onchange="buildDraft()" class="rounded text-caramel" /> Disbursement receipt</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sand-elevated border border-sand-border cursor-pointer"><input id="evSms" type="checkbox" checked onchange="buildDraft()" class="rounded text-caramel" /> Harassment message log</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Redacted Preview -->
+      <section class="lg:col-span-6 bg-espresso-dark text-amber-50 rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-900/40 space-y-5">
+        <div class="flex items-center justify-between border-b border-amber-200/15 pb-4">
+          <div>
+            <span class="text-[11px] font-mono uppercase text-amber-300">Step 3 • Live Redacted Preview</span>
+            <h2 class="font-display font-bold text-lg text-white">Ready-to-Send Regulator Draft</h2>
+          </div>
+          <span id="maskCount" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-mono">2 PII MASKED</span>
+        </div>
+
+        <div id="draftPreview" class="p-4 rounded-2xl bg-black/30 border border-amber-200/15 text-xs font-mono text-amber-100/90 leading-relaxed whitespace-pre-line"></div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" onclick="copyDraft()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-espresso-dark text-xs font-bold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">content_copy</span>
+            <span id="copyBtnText">Copy Redacted Text</span>
+          </button>
+          <a id="mailDraftBtn" href="#" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-200/25 text-white text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">mail</span>
+            <span>Open Email Draft</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    let targetReg = 'FCCPC (Nigeria)';
+    let targetEmail = 'complaints@fccpc.gov.ng';
+    let plainDraftText = '';
+
+    function setReg(r, email) {
+      targetReg = r;
+      targetEmail = email;
+      const map = { 'FCCPC (Nigeria)': 'rNg', 'BOZ (Zambia)': 'rZm', 'RBZ (Zimbabwe)': 'rZw' };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).className = k === r
+          ? 'p-3 rounded-xl border-2 border-caramel bg-sand-elevated text-left text-xs font-bold text-espresso transition-colors'
+          : 'p-3 rounded-xl border border-sand-border bg-white text-left text-xs font-bold text-espresso hover:border-caramel/50 transition-colors';
+      });
+      buildDraft();
+    }
+    function addFact(sentence) {
+      const box = document.getElementById('wizNotes');
+      if (!box.value.includes(sentence)) {
+        box.value = (box.value.trim() + ' ' + sentence).trim();
+        buildDraft();
+      }
+    }
+    function buildDraft() {
+      const lender = (document.getElementById('wizLender').value || 'Named Digital Lender').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const rawNotes = document.getElementById('wizNotes').value.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let maskedCount = 0;
+      const plainNotes = rawNotes
+        .replace(/(\+?\d[\d\s\-]{7,}\d)/g, () => { maskedCount++; return '[PHONE REDACTED]'; })
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, () => { maskedCount++; return '[EMAIL REDACTED]'; });
+
+      const ev = [];
+      if (document.getElementById('evTerms').checked) ev.push('Marked contract excerpt');
+      if (document.getElementById('evPerms').checked) ev.push('App permission screenshot');
+      if (document.getElementById('evReceipt').checked) ev.push('Disbursement receipt');
+      if (document.getElementById('evSms').checked) ev.push('Message log');
+
+      plainDraftText =
+`TO: ${targetReg} Consumer Protection Desk
+SUBJECT: Factual Terms & Permission Review — ${lender}
+
+SUMMARY OF OBSERVED INDICATORS:
+${plainNotes}
+
+ATTACHED EVIDENCE:
+• ${ev.join('\n• ') || 'None selected'}
+
+Submitted via LoanGuard AI (Personal identifiers redacted).`;
+
+      const htmlDraft = plainDraftText.replace(/\[(PHONE|EMAIL) REDACTED\]/g, m => `<span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 font-semibold">${m}</span>`);
+      document.getElementById('draftPreview').innerHTML = htmlDraft;
+      document.getElementById('maskCount').textContent = `${maskedCount} PII MASKED`;
+      document.getElementById('mailDraftBtn').href = `mailto:${targetEmail}?subject=${encodeURIComponent('Consumer Credit Review — ' + lender)}&body=${encodeURIComponent(plainDraftText)}`;
+    }
+    function copyDraft() {
+      if (navigator.clipboard) navigator.clipboard.writeText(plainDraftText).catch(() => {});
+      document.getElementById('copyBtnText').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('copyBtnText').textContent = 'Copy Redacted Text'; }, 1800);
+    }
+    buildDraft();
+  </script>
+</body>
+</html>

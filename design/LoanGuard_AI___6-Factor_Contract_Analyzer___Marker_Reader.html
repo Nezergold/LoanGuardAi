@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanGuard AI — 6-Factor Contract Analyzer &amp; Marker Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .mark-highlight {
+      background-image: linear-gradient(#FFE066, #FFE066);
+      background-repeat: no-repeat;
+      background-position: 0 88%;
+      background-size: 0% 82%;
+      color: #291A11;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-size 550ms cubic-bezier(.22,.8,.2,1);
+      transition-delay: calc(var(--i, 0) * 180ms);
+    }
+    .mark-highlight.is-on { background-size: 100% 82%; }
+    .gauge-ring { transition: stroke-dashoffset 900ms cubic-bezier(.22,.8,.2,1); }
+    .factor-bar { transition: width 700ms cubic-bezier(.22,.8,.2,1); }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d:hover { transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-18px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(52px) scale(1); opacity: 0.7; } 100% { transform: translateY(58px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mark-highlight, .gauge-ring, .factor-bar { transition: none; }
+      .mark-highlight { background-size: 100% 82%; }
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:&#39;FILL&#39; 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Dashboard</a>
+        <a href="../lg-v4-assistant/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">AI &amp; Rights</a>
+        <a href="../lg-v4-auth-settings/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Account &amp; Privacy</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-auth-settings/index.html" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl border border-sand-border bg-sand-elevated text-xs font-semibold text-espresso hover:text-caramel transition-colors">Sign In</a>
+        <a href="../lg-v4-dashboard/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Audit Ledger</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Page Header with Synchronized Compliance Image Strip -->
+    <div class="card-3d relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-sand-card border border-sand-border rounded-2xl p-6 shadow-sm">
+      <div class="pointer-events-none absolute right-1/3 top-2 w-20 h-20 hidden lg:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-2.5 h-3.5 rounded-full bg-gradient-to-b from-amber-300/75 to-caramel/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-2 w-12 h-4 rounded-full border border-caramel/35"></div>
+      </div>
+      <div class="lg:col-span-8 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-caramel font-semibold">Phase 2 • Forensic Clause Scanner</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-espresso">6-Factor Contract Analyzer &amp; Marker-Pen Reader</h1>
+        <p class="text-sm text-espresso-medium">Paste loan terms and select requested app permissions. Risky clauses are highlighted in marker yellow with plain-language margin reasons.</p>
+      </div>
+      <div class="lg:col-span-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlzVScSoE1OMq_DDpBRpu0mfNWadTwR3fAWHVmQrGt-uMqz4JT49FUJhDfbp23Fhgmtb5Sn5kGAQ7aA6N61hIR7xGkI9MDaSVdyZB0A1hbHZDBNEDsVCZu67u_bI9l4Agszzr8aToDlhjgn5iLjtiwqs4zXjgR2bxiG_QPOdI9qf9nnAlHRTRkYOZk3WXriq8x6wPIOa9EoehfFxdpA51cdy35b2xpAFqwQ7j3BKIIYQ7kf98dgZQOapU_9g" alt="Compliance specialists reviewing loan terms with marker pen" class="w-full h-28 object-cover rounded-xl border border-sand-border" data-stitch-original-src="86c455aaea75b226===../../images/lg_team_compliance.jpg">
+      </div>
+    </div>
+
+    <!-- Three-Pane Forensic Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Pane 1: Input & Permissions -->
+      <div class="lg:col-span-4 bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-sand-border pb-3">
+          <h2 class="font-display font-bold text-sm text-espresso">1. Ingest Terms</h2>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="loadSample(&#39;ng&#39;)" class="px-2 py-0.5 rounded bg-sand-elevated hover:bg-caramel-soft text-[11px] font-semibold text-caramel">Predatory NG</button>
+            <button type="button" onclick="loadSample(&#39;zm&#39;)" class="px-2 py-0.5 rounded bg-sand-elevated hover:bg-caramel-soft text-[11px] font-semibold text-espresso-medium">Borderline ZM</button>
+            <button type="button" onclick="loadSample(&#39;zw&#39;)" class="px-2 py-0.5 rounded bg-sand-elevated hover:bg-caramel-soft text-[11px] font-semibold text-emerald-700">Compliant ZW</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-medium mb-1">Lender &amp; Market</label>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="lenderIn" type="text" value="QuickCash Micro-Credit" class="rounded-lg border-sand-border bg-white text-xs text-espresso">
+            <select id="jurIn" class="rounded-lg border-sand-border bg-white text-xs text-espresso">
+              <option value="NG FCCPC">NG FCCPC</option>
+              <option value="ZM BOZ">ZM BOZ</option>
+              <option value="ZW RBZ">ZW RBZ</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-espresso-medium">Strictness Mode</label>
+            <div class="flex gap-1 bg-sand-elevated p-0.5 rounded-lg border border-sand-border text-[11px] font-semibold">
+              <button type="button" onclick="setStrictness(&#39;cautious&#39;)" id="stCautious" class="px-2 py-0.5 rounded text-espresso-medium">Cautious</button>
+              <button type="button" onclick="setStrictness(&#39;balanced&#39;)" id="stBalanced" class="px-2 py-0.5 rounded bg-caramel text-white">Balanced</button>
+              <button type="button" onclick="setStrictness(&#39;sensitive&#39;)" id="stSensitive" class="px-2 py-0.5 rounded text-espresso-medium">Sensitive</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-medium mb-1">Agreement Text</label>
+          <textarea id="termsIn" rows="5" class="w-full rounded-lg border-sand-border bg-white text-xs font-mono text-espresso">Borrower agrees to a 7-day facility with a 15% upfront origination fee and 5% daily default penalty. By accepting, Borrower grants Lender full access to phone contacts, SMS logs, and authorization to notify employer upon 24-hour delinquency. No cooling-off cancellation applies.</textarea>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-espresso-medium mb-1.5">Permissions Requested</p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sand-elevated border border-sand-border"><input id="permContacts" type="checkbox" checked class="rounded text-caramel"> Contacts</label>
+            <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sand-elevated border border-sand-border"><input id="permSms" type="checkbox" checked class="rounded text-caramel"> SMS</label>
+            <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sand-elevated border border-sand-border"><input id="permPhotos" type="checkbox" class="rounded text-caramel"> Photos</label>
+          </div>
+        </div>
+        <button type="button" onclick="runScan()" class="w-full py-3 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-bold shadow-sm transition-colors">
+          Run Marker-Pen Forensic Scan
+        </button>
+      </div>
+
+      <!-- Pane 2: Signature Marker-Pen Reader -->
+      <div class="lg:col-span-4 bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-sand-border pb-3">
+          <h2 class="font-display font-bold text-sm text-espresso">2. Marked Terms Reader</h2>
+          <span id="clauseBadge" class="px-2 py-0.5 rounded bg-amber-100 text-espresso text-[10px] font-mono font-semibold">4 CLAUSES FLAGGED</span>
+        </div>
+        <div id="markedReader" class="p-4 rounded-xl bg-white border border-sand-border text-xs leading-loose text-espresso-dark font-sans">
+          Borrower agrees to a <mark class="mark-highlight" style="--i:0" onclick="focusReason(0)">7-day facility</mark> with a <mark class="mark-highlight" style="--i:1" onclick="focusReason(0)">15% upfront origination fee</mark> and <mark class="mark-highlight" style="--i:2" onclick="focusReason(0)">5% daily default penalty</mark>. By accepting, Borrower grants Lender full access to <mark class="mark-highlight" style="--i:3" onclick="focusReason(1)">phone contacts</mark>, <mark class="mark-highlight" style="--i:4" onclick="focusReason(1)">SMS logs</mark>, and authorization to <mark class="mark-highlight" style="--i:5" onclick="focusReason(1)">notify employer</mark> upon 24-hour delinquency. <mark class="mark-highlight" style="--i:6" onclick="focusReason(0)">No cooling-off cancellation</mark> applies.
+        </div>
+        <div class="space-y-2">
+          <p class="text-[11px] font-mono uppercase text-espresso-muted">Margin Explanations (click highlight to focus)</p>
+          <div id="reasonCard0" class="p-3 rounded-xl bg-sand-elevated border border-sand-border text-xs text-espresso-dark transition-all">
+            <strong class="text-caramel">Upfront Fee + Short Tenor:</strong> 15% deducted before payout over 7 days produces an extreme effective APR.
+          </div>
+          <div id="reasonCard1" class="p-3 rounded-xl bg-sand-elevated border border-sand-border text-xs text-espresso-dark transition-all">
+            <strong class="text-caramel">Contact Harvesting:</strong> Accessing phonebooks and notifying employers violates FCCPC &amp; NDPA rules.
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 3: 6-Factor Score & Dialect Verdict -->
+      <div class="lg:col-span-4 bg-sand-card border border-sand-border rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-sand-border pb-3">
+          <h2 class="font-display font-bold text-sm text-espresso">3. Risk Verdict</h2>
+          <span id="verdictPill" class="px-3 py-1 rounded-full bg-risk-high-bg text-risk-high border border-red-200 text-xs font-bold">86 / 100 • HIGH</span>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-xl bg-sand-elevated border border-sand-border">
+          <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#E5D5C2" stroke-width="7"></circle>
+              <circle id="gaugeCircle" class="gauge-ring" cx="42" cy="42" r="36" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="31.7"></circle>
+            </svg>
+            <span id="gaugeText" class="absolute font-display font-extrabold text-base text-espresso">86</span>
+          </div>
+          <div class="space-y-1.5 flex-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-espresso-medium">Dialect:</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setVerdictLang(&#39;en&#39;)" id="vEn" class="px-2 py-0.5 rounded bg-white text-caramel font-semibold shadow-xs">English</button>
+                <button type="button" onclick="setVerdictLang(&#39;pg&#39;)" id="vPg" class="px-2 py-0.5 rounded text-espresso-medium font-semibold">Pidgin</button>
+              </div>
+            </div>
+            <p class="text-[11px] font-mono text-espresso-muted">6-Factor Statutory Score</p>
+          </div>
+        </div>
+        <p id="verdictCopy" class="p-3.5 rounded-xl bg-sand-canvas border border-sand-border text-xs leading-relaxed text-espresso-dark">
+          HIGH RISK (86/100): Contains upfront fee deduction, 7-day repayment window, contact-list access, and third-party notification clauses.
+        </p>
+        <div class="space-y-2.5 text-xs">
+          <div><div class="flex justify-between mb-1"><span>Cost &amp; Fees</span><span id="fCostTxt" class="font-mono font-bold">92/100</span></div><div class="h-2 rounded-full bg-sand-elevated overflow-hidden"><div id="fCostBar" class="factor-bar h-full bg-risk-high rounded-full" style="width:92%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Data &amp; Permissions</span><span id="fDataTxt" class="font-mono font-bold">95/100</span></div><div class="h-2 rounded-full bg-sand-elevated overflow-hidden"><div id="fDataBar" class="factor-bar h-full bg-risk-high rounded-full" style="width:95%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Harassment Risk</span><span id="fHarTxt" class="font-mono font-bold">90/100</span></div><div class="h-2 rounded-full bg-sand-elevated overflow-hidden"><div id="fHarBar" class="factor-bar h-full bg-risk-high rounded-full" style="width:90%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Tenor &amp; Cooling-Off</span><span id="fTenTxt" class="font-mono font-bold">88/100</span></div><div class="h-2 rounded-full bg-sand-elevated overflow-hidden"><div id="fTenBar" class="factor-bar h-full bg-risk-high rounded-full" style="width:88%"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let strictness = 'balanced';
+    let currentLang = 'en';
+    let lastScore = 86;
+
+    function triggerMarks() {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#markedReader .mark-highlight').forEach(el => el.classList.add('is-on'));
+      });
+    }
+    function focusReason(idx) {
+      [0, 1].forEach(i => {
+        const card = document.getElementById('reasonCard' + i);
+        if (!card) return;
+        card.className = i === idx
+          ? 'p-3 rounded-xl bg-amber-50 border-2 border-caramel text-xs text-espresso-dark transition-all shadow-sm'
+          : 'p-3 rounded-xl bg-sand-elevated border border-sand-border text-xs text-espresso-dark transition-all';
+      });
+    }
+    function setStrictness(mode) {
+      strictness = mode;
+      ['cautious', 'balanced', 'sensitive'].forEach(m => {
+        const el = document.getElementById('st' + m.charAt(0).toUpperCase() + m.slice(1));
+        el.className = m === mode ? 'px-2 py-0.5 rounded bg-caramel text-white' : 'px-2 py-0.5 rounded text-espresso-medium';
+      });
+      runScan();
+    }
+    function setVerdictLang(l) {
+      currentLang = l;
+      document.getElementById('vEn').className = l === 'en' ? 'px-2 py-0.5 rounded bg-white text-caramel font-semibold shadow-xs' : 'px-2 py-0.5 rounded text-espresso-medium font-semibold';
+      document.getElementById('vPg').className = l === 'pg' ? 'px-2 py-0.5 rounded bg-white text-caramel font-semibold shadow-xs' : 'px-2 py-0.5 rounded text-espresso-medium font-semibold';
+      updateVerdictCopy(lastScore);
+    }
+    function updateVerdictCopy(score) {
+      const tier = score >= 70 ? 'HIGH RISK' : score >= 40 ? 'MODERATE RISK' : 'LOW RISK';
+      document.getElementById('verdictCopy').textContent = currentLang === 'pg'
+        ? (score >= 70 ? `WAHALA DEY (${score}/100): Dis loan get heavy upfront fee, short time to pay back, and dem wan touch your contacts.` : `MODERATE/SAFE (${score}/100): Terms look clearer, still check daily cost before you sign.`)
+        : `${tier} (${score}/100): Scored across upfront fee deduction, repayment tenor, permission scope, and recovery language.`;
+    }
+    function runScan() {
+      const raw = document.getElementById('termsIn').value;
+      const txt = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let idx = 0;
+      const wrap = (m, r) => `<mark class="mark-highlight" style="--i:${idx++}" onclick="focusReason(${r})">${m}</mark>`;
+      const highlighted = txt
+        .replace(/(\d+[- ]day\s+facility|\d+%\s+upfront\s+origination\s+fee|\d+%\s+daily\s+default\s+penalty|no\s+cooling-off\s+cancellation)/gi, m => wrap(m, 0))
+        .replace(/(phone\s+contacts|sms\s+logs|notify\s+employer)/gi, m => wrap(m, 1));
+      document.getElementById('markedReader').innerHTML = highlighted;
+      document.getElementById('clauseBadge').textContent = `${idx} CLAUSES FLAGGED`;
+
+      const hasContacts = document.getElementById('permContacts').checked || /contacts/i.test(raw);
+      const hasSms = document.getElementById('permSms').checked || /sms/i.test(raw);
+      let base = 18 + idx * 9 + (hasContacts ? 12 : 0) + (hasSms ? 8 : 0);
+      if (strictness === 'cautious') base -= 8;
+      if (strictness === 'sensitive') base += 8;
+      const score = Math.max(12, Math.min(96, base));
+      lastScore = score;
+
+      const color = score >= 70 ? '#EF4444' : score >= 40 ? '#F59E0B' : '#10B981';
+      const tier = score >= 70 ? 'HIGH' : score >= 40 ? 'MEDIUM' : 'LOW';
+      const pillCls = score >= 70 ? 'bg-risk-high-bg text-risk-high border-red-200' : score >= 40 ? 'bg-risk-medium-bg text-amber-700 border-amber-200' : 'bg-risk-low-bg text-emerald-700 border-emerald-200';
+      document.getElementById('verdictPill').className = `px-3 py-1 rounded-full border text-xs font-bold ${pillCls}`;
+      document.getElementById('verdictPill').textContent = `${score} / 100 • ${tier}`;
+      document.getElementById('gaugeText').textContent = score;
+      const circle = document.getElementById('gaugeCircle');
+      circle.setAttribute('stroke', color);
+      circle.style.strokeDashoffset = (226.2 * (1 - score / 100)).toFixed(1);
+
+      const bars = [
+        ['fCost', Math.min(98, score + 6)],
+        ['fData', hasContacts ? Math.min(98, score + 9) : 24],
+        ['fHar', /employer|contacts/i.test(raw) ? Math.min(96, score + 4) : 20],
+        ['fTen', /7-day|cooling-off/i.test(raw) ? Math.min(95, score + 2) : 25]
+      ];
+      bars.forEach(([id, val]) => {
+        document.getElementById(id + 'Txt').textContent = val + '/100';
+        const bar = document.getElementById(id + 'Bar');
+        bar.style.width = val + '%';
+        bar.className = `factor-bar h-full rounded-full ${val >= 70 ? 'bg-risk-high' : val >= 40 ? 'bg-risk-medium' : 'bg-risk-low'}`;
+      });
+      updateVerdictCopy(score);
+      setTimeout(triggerMarks, 40);
+    }
+    function loadSample(key) {
+      const samples = {
+        ng: { lender: 'QuickCash Micro-Credit', jur: 'NG FCCPC', c: true, s: true, text: 'Borrower agrees to a 7-day facility with a 15% upfront origination fee and 5% daily default penalty. By accepting, Borrower grants Lender full access to phone contacts, SMS logs, and authorization to notify employer upon 24-hour delinquency. No cooling-off cancellation applies.' },
+        zm: { lender: 'Lusaka Bridge Capital', jur: 'ZM BOZ', c: false, s: true, text: 'Borrower accepts a 30-day facility with a 4% processing fee and 1% late fee after 3 grace days. Lender may send SMS reminders only to the registered borrower.' },
+        zw: { lender: 'Harare SME Sovereign Trust', jur: 'ZW RBZ', c: false, s: false, text: 'Borrower receives a 90-day facility at 18% annual interest with zero upfront deductions, a 7-day cooling-off cancellation window, and strict data privacy.' }
+      };
+      const s = samples[key];
+      document.getElementById('lenderIn').value = s.lender;
+      document.getElementById('jurIn').value = s.jur;
+      document.getElementById('permContacts').checked = s.c;
+      document.getElementById('permSms').checked = s.s;
+      document.getElementById('termsIn').value = s.text;
+      runScan();
+    }
+    triggerMarks();
+  </script>
+
+
+</body></html>

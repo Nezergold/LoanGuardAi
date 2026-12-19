@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanGuard AI — Lender Registry &amp; Watchlist Diff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .card-lift { transform-style: preserve-3d; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease; }
+    .card-lift:hover { transform: perspective(900px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-20px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(60px) scale(1); opacity: 0.7; } 100% { transform: translateY(66px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-lift:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-lender-registry/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Lender Check</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Dashboard</a>
+        <a href="../lg-v4-assistant/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">AI &amp; Rights</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-analyzer/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Check a Loan App</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Hero Search Banner -->
+    <section class="relative overflow-hidden bg-espresso-dark text-amber-50 rounded-3xl p-7 sm:p-10 shadow-xl border border-amber-900/40 space-y-6">
+      <div class="pointer-events-none absolute right-10 top-3 w-24 h-24 hidden lg:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-3 h-4.5 rounded-full bg-gradient-to-b from-amber-200/80 to-amber-500/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-4 w-14 h-5 rounded-full border border-amber-300/40"></div>
+      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-amber-300/25 text-[11px] font-mono text-amber-200">
+            <span class="material-symbols-outlined text-[14px]">fact_check</span>
+            <span>DEMO DATA, NOT OFFICIAL REGISTER</span>
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Check a Lender &amp; Track Term Changes</h1>
+          <p class="text-sm text-amber-100/80">
+            Verify whether a digital lender appears in sample regulatory records and spot silent clause changes before you re-borrow.
+          </p>
+        </div>
+        <a href="https://fccpc.gov.ng" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-espresso-dark text-xs font-bold shrink-0 transition-colors">
+          <span>Open Official FCCPC Register</span>
+          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-7 relative">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-200/60 text-[18px]">search</span>
+          <input id="regSearch" type="text" oninput="filterLenders()" placeholder="Search lender name (e.g. QuickCash, Lusaka Bridge, Harare SME)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-amber-200/20 text-sm text-white placeholder:text-amber-200/50 focus:border-amber-300 focus:ring-0" />
+        </div>
+        <div class="md:col-span-5 flex flex-wrap gap-2 items-center">
+          <button type="button" onclick="setCountry('ALL')" id="cALL" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-amber-400 text-espresso-dark">All</button>
+          <button type="button" onclick="setCountry('NG')" id="cNG" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">Nigeria</button>
+          <button type="button" onclick="setCountry('ZM')" id="cZM" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">Zambia</button>
+          <button type="button" onclick="setCountry('ZW')" id="cZW" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20">Zimbabwe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Split: Lender Cards + Watchlist Clause Diff -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Registry Cards -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-lg text-espresso">Lender Directory</h2>
+          <span id="lenderCount" class="text-xs font-mono text-espresso-muted">4 lenders shown</span>
+        </div>
+        <div id="lenderGrid" class="space-y-4"></div>
+      </section>
+
+      <!-- Right: Watchlist Silent Clause Diff -->
+      <section class="lg:col-span-5 bg-sand-card border border-sand-border rounded-3xl p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-sand-border pb-4">
+          <div>
+            <span class="text-[11px] font-mono uppercase text-caramel font-semibold">Watchlist Term Diff</span>
+            <h2 id="diffTitle" class="font-display font-extrabold text-lg text-espresso">QuickCash Micro-Credit</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-risk-high-bg text-risk-high border border-red-200 text-[11px] font-mono font-bold">TERMS CHANGED</span>
+        </div>
+
+        <p class="text-xs text-espresso-medium leading-relaxed">
+          When you re-check a lender on your watchlist, LoanGuard AI compares the normalised clause fingerprint against your saved check.
+        </p>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-risk-high-bg/70 border border-red-200 space-y-1">
+            <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold text-risk-high">
+              <span class="material-symbols-outlined text-[15px]">add_circle</span>
+              <span>ADDED CLAUSE (NEW RISK)</span>
+            </div>
+            <p id="diffAdded" class="text-espresso-dark leading-relaxed">
+              "Upfront origination fee increased from 10% to 15%, plus automatic employer notification after 24-hour delinquency."
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-sand-elevated border border-sand-border space-y-1">
+            <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold text-espresso-muted">
+              <span class="material-symbols-outlined text-[15px]">remove_circle</span>
+              <span>REMOVED CLAUSE</span>
+            </div>
+            <p id="diffRemoved" class="text-espresso-muted line-through leading-relaxed">
+              "Borrower may cancel within 48 hours of disbursement with zero penalty."
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between text-[11px] font-mono text-espresso-muted border-t border-sand-border">
+          <span>Last verified: 12 Dec 2026</span>
+          <a href="../lg-v4-analyzer/index.html" class="text-caramel font-semibold hover:underline">Re-scan Terms →</a>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const lenders = [
+      { id: 0, name: 'QuickCash Micro-Credit', country: 'NG', reg: 'FCCPC', status: 'Not on Sample Approved List', tier: 'HIGH', apr: '245% APR', added: '"Upfront origination fee increased from 10% to 15%, plus automatic employer notification after 24-hour delinquency."', removed: '"Borrower may cancel within 48 hours of disbursement with zero penalty."' },
+      { id: 1, name: 'Lusaka Bridge Capital', country: 'ZM', reg: 'BOZ', status: 'Conditional Review', tier: 'MEDIUM', apr: '98% APR', added: '"Late fee of 1% per day applies after a 3-day grace window."', removed: '"No late fees apply during public holidays."' },
+      { id: 2, name: 'Harare SME Sovereign Trust', country: 'ZW', reg: 'RBZ', status: 'Licensed MFI (Demo)', tier: 'LOW', apr: '45% APR', added: '"7-day cooling-off cancellation window added in Section 4."', removed: '"Paper statement fee of ZiG 20 removed."' },
+      { id: 3, name: 'Naija FairCredit Ltd', country: 'NG', reg: 'FCCPC', status: 'Full Approval (Demo)', tier: 'LOW', apr: '38% APR', added: '"Full NDPA 2023 data-deletion request link added."', removed: '"Optional marketing SMS opt-in removed."' }
+    ];
+    let activeCountry = 'ALL';
+
+    function setCountry(c) {
+      activeCountry = c;
+      ['ALL', 'NG', 'ZM', 'ZW'].forEach(k => {
+        document.getElementById('c' + k).className = k === c
+          ? 'px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-amber-400 text-espresso-dark'
+          : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-amber-100 hover:bg-white/20';
+      });
+      filterLenders();
+    }
+
+    function selectDiff(id) {
+      const item = lenders.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('diffTitle').textContent = item.name;
+      document.getElementById('diffAdded').textContent = item.added;
+      document.getElementById('diffRemoved').textContent = item.removed;
+    }
+
+    function filterLenders() {
+      const q = document.getElementById('regSearch').value.toLowerCase();
+      const list = lenders.filter(l => (activeCountry === 'ALL' || l.country === activeCountry) && l.name.toLowerCase().includes(q));
+      document.getElementById('lenderCount').textContent = `${list.length} lenders shown`;
+      document.getElementById('lenderGrid').innerHTML = list.map(l => {
+        const badge = l.tier === 'HIGH' ? 'bg-risk-high-bg text-risk-high border-red-200' : l.tier === 'MEDIUM' ? 'bg-risk-medium-bg text-amber-700 border-amber-200' : 'bg-risk-low-bg text-emerald-700 border-emerald-200';
+        return `<div class="card-lift bg-sand-card border border-sand-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-base text-espresso">${l.name}</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sand-elevated border border-sand-border text-caramel">${l.country} • ${l.reg}</span>
+            </div>
+            <p class="text-xs text-espresso-medium">${l.status} • <span class="font-mono font-semibold">${l.apr}</span></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badge}">${l.tier}</span>
+            <button type="button" onclick="selectDiff(${l.id})" class="px-3 py-1.5 rounded-xl bg-sand-elevated hover:bg-caramel hover:text-white border border-sand-border text-xs font-semibold text-espresso transition-colors">View Diff</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    filterLenders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanGuard AI — AI Regulatory Assistant &amp; Rights Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    @keyframes msgSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes dotBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+    .msg-enter { animation: msgSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .typing-dot { animation: dotBounce 1.1s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d:hover { transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-18px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(52px) scale(1); opacity: 0.7; } 100% { transform: translateY(58px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Dashboard</a>
+        <a href="../lg-v4-assistant/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">AI &amp; Rights</a>
+        <a href="../lg-v4-auth-settings/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Account &amp; Privacy</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-analyzer/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Check a Loan App</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- Left: Dual-Dialect AI Assistant -->
+    <section class="card-3d relative lg:col-span-7 bg-sand-card border border-sand-border rounded-3xl shadow-sm overflow-hidden flex flex-col min-h-[580px]">
+      <div class="pointer-events-none absolute right-24 top-2 w-20 h-20 hidden sm:flex items-center justify-center z-10">
+        <div class="water-drop absolute top-0 w-2.5 h-3.5 rounded-full bg-gradient-to-b from-amber-300/75 to-caramel/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-2 w-12 h-4 rounded-full border border-caramel/35"></div>
+      </div>
+      <div class="px-6 py-4 bg-sand-elevated border-b border-sand-border flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-mono uppercase text-caramel font-semibold">Phase 4 • Context-Aware Assistant</span>
+          <h1 class="font-display font-bold text-lg text-espresso">Ask LoanGuard AI</h1>
+        </div>
+        <div class="flex gap-1 bg-sand-card border border-sand-border p-1 rounded-lg text-xs font-semibold">
+          <button onclick="setChatLang('en')" id="cEn" class="px-2.5 py-1 rounded bg-caramel text-white">English</button>
+          <button onclick="setChatLang('pg')" id="cPg" class="px-2.5 py-1 rounded text-espresso-medium">Pidgin</button>
+        </div>
+      </div>
+
+      <div id="chatLog" class="flex-1 p-6 space-y-4 overflow-y-auto bg-sand-canvas/50">
+        <div class="flex items-start gap-3 max-w-xl">
+          <div class="w-8 h-8 rounded-lg bg-caramel text-white flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand-card border border-sand-border text-sm text-espresso-dark shadow-xs">
+            Hello! Ask me about hidden upfront fees, contact-list permissions, or how to file a factual complaint with FCCPC, BOZ, or RBZ.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-sand-elevated border-t border-sand-border space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="askQuick('Can a loan app call my contacts?')" class="px-3 py-1 rounded-full bg-sand-card border border-sand-border text-xs font-medium hover:text-caramel">Can they call my contacts?</button>
+          <button onclick="askQuick('What does 15% upfront fee mean?')" class="px-3 py-1 rounded-full bg-sand-card border border-sand-border text-xs font-medium hover:text-caramel">15% upfront fee?</button>
+        </div>
+        <form onsubmit="event.preventDefault(); sendChat();" class="flex gap-2">
+          <input id="cIn" type="text" placeholder="Ask about a clause or borrower right..." class="flex-1 rounded-xl border-sand-border bg-white text-sm text-espresso" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right: Know Your Rights & Auto-Redacted Complaint Builder -->
+    <section class="lg:col-span-5 space-y-6">
+      <div class="bg-sand-card border border-sand-border rounded-3xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-caramel font-semibold">Official Regulators</span>
+            <h2 class="font-display font-extrabold text-xl text-espresso">Know Your Rights</h2>
+          </div>
+          <div class="flex gap-1 bg-sand-elevated p-1 rounded-lg border border-sand-border text-xs font-semibold">
+            <button type="button" onclick="setRegTab('ng')" id="regNg" class="px-2.5 py-1 rounded bg-caramel text-white">Nigeria</button>
+            <button type="button" onclick="setRegTab('zm')" id="regZm" class="px-2.5 py-1 rounded text-espresso-medium">Zambia</button>
+            <button type="button" onclick="setRegTab('zw')" id="regZw" class="px-2.5 py-1 rounded text-espresso-medium">Zimbabwe</button>
+          </div>
+        </div>
+        <div id="regPanel" class="p-4 rounded-2xl bg-sand-elevated border border-sand-border text-xs text-espresso-medium space-y-2">
+          <p class="font-display font-bold text-espresso text-sm">Nigeria • FCCPC &amp; NDPC</p>
+          <p>Digital lenders are regulated under FCCPC 2025 regulations; contact harvesting violates NDPA 2023.</p>
+          <p class="font-mono text-[11px] text-caramel">Portal: fccpc.gov.ng • ndpc.gov.ng</p>
+        </div>
+      </div>
+
+      <div class="bg-espresso-dark text-amber-50 rounded-3xl p-6 shadow-md space-y-3 border border-amber-900/40">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-white">Auto-Redacted Complaint Preview</h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">PII REDACTED</span>
+        </div>
+        <input id="piiIn" type="text" oninput="updateRedaction()" value="Call +234 803 555 0192 or adaeze@mail.com" class="w-full rounded-xl border-amber-200/20 bg-black/30 text-xs font-mono text-amber-100 placeholder:text-amber-200/40" placeholder="Test phone or email redaction..." />
+        <p id="piiOut" class="text-xs font-mono text-amber-100/85 bg-black/25 p-3 rounded-xl border border-amber-200/15 leading-relaxed">
+          Subject: Consumer Credit Terms Review — QuickCash Micro-Credit<br />
+          Excerpt: "Call [PHONE REDACTED] or [EMAIL REDACTED]"
+        </p>
+        <a href="../lg-v4-analyzer/index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:underline">
+          <span>Open Analyzer to Generate Draft</span>
+          <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let cLang = 'en';
+    const regData = {
+      ng: { title: 'Nigeria • FCCPC & NDPC', body: 'Digital lenders are regulated under FCCPC 2025 regulations; contact harvesting violates NDPA 2023.', portal: 'Portal: fccpc.gov.ng • ndpc.gov.ng' },
+      zm: { title: 'Zambia • Bank of Zambia (BOZ)', body: 'Consumer credit & data protection overseen by BOZ, CCPC, and the Data Protection Act 2021.', portal: 'Portal: boz.zm • ccpc.org.zm' },
+      zw: { title: 'Zimbabwe • Reserve Bank (RBZ)', body: 'Microfinance supervision under RBZ and privacy oversight under the Cyber & Data Protection Act 2021.', portal: 'Portal: rbz.co.zw • potraz.gov.zw' }
+    };
+    function setRegTab(k) {
+      ['ng', 'zm', 'zw'].forEach(id => {
+        const btn = document.getElementById('reg' + id.charAt(0).toUpperCase() + id.slice(1));
+        btn.className = id === k ? 'px-2.5 py-1 rounded bg-caramel text-white' : 'px-2.5 py-1 rounded text-espresso-medium';
+      });
+      const r = regData[k];
+      document.getElementById('regPanel').innerHTML = `<p class="font-display font-bold text-espresso text-sm">${r.title}</p><p>${r.body}</p><p class="font-mono text-[11px] text-caramel">${r.portal}</p>`;
+    }
+    function updateRedaction() {
+      const raw = document.getElementById('piiIn').value;
+      const masked = raw
+        .replace(/(\+?\d[\d\s\-]{7,}\d)/g, '[PHONE REDACTED]')
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL REDACTED]');
+      document.getElementById('piiOut').innerHTML = `Subject: Consumer Credit Terms Review — QuickCash Micro-Credit<br />Excerpt: "${masked}"`;
+    }
+    function setChatLang(l) {
+      cLang = l;
+      document.getElementById('cEn').className = l === 'en' ? 'px-2.5 py-1 rounded bg-caramel text-white' : 'px-2.5 py-1 rounded text-espresso-medium';
+      document.getElementById('cPg').className = l === 'pg' ? 'px-2.5 py-1 rounded bg-caramel text-white' : 'px-2.5 py-1 rounded text-espresso-medium';
+    }
+    function askQuick(q) { document.getElementById('cIn').value = q; sendChat(); }
+    function sendChat() {
+      const inp = document.getElementById('cIn');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      const log = document.getElementById('chatLog');
+      log.innerHTML += `<div class="msg-enter flex justify-end"><div class="max-w-md p-3.5 rounded-2xl bg-caramel text-white text-sm">${q}</div></div>`;
+      const typingId = 'typ-' + Date.now();
+      log.innerHTML += `<div id="${typingId}" class="msg-enter flex items-start gap-3 max-w-xl"><div class="w-8 h-8 rounded-lg bg-caramel text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="px-4 py-3 rounded-2xl bg-sand-card border border-sand-border flex items-center gap-1.5"><span class="typing-dot w-2 h-2 rounded-full bg-caramel"></span><span class="typing-dot w-2 h-2 rounded-full bg-caramel"></span><span class="typing-dot w-2 h-2 rounded-full bg-caramel"></span></div></div>`;
+      log.scrollTop = log.scrollHeight;
+      const ans = cLang === 'pg'
+        ? 'Under FCCPC & NDPA law, no lender get right to pack your phone contacts or shame you. Always check the effective APR before you collect.'
+        : 'Under FCCPC & NDPA 2023 rules, digital lenders cannot harvest phonebooks or broadcast default notices to third parties.';
+      setTimeout(() => {
+        const typ = document.getElementById(typingId);
+        if (typ) typ.remove();
+        log.innerHTML += `<div class="msg-enter flex items-start gap-3 max-w-xl"><div class="w-8 h-8 rounded-lg bg-caramel text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="p-4 rounded-2xl bg-sand-card border border-sand-border text-sm text-espresso-dark">${ans}</div></div>`;
+        log.scrollTop = log.scrollHeight;
+      }, 420);
+    }
+    updateRedaction();
+  </script>
+</body>
+</html>

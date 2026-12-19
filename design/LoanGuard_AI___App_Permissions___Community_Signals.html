@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanGuard AI — App Permissions &amp; Community Signals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: { canvas: '#FAF5EE', card: '#FFFBF7', elevated: '#FAF0E4', border: '#E5D5C2', muted: '#F3E4D2' },
+            caramel: { DEFAULT: '#9A3412', hover: '#7C2D12', light: '#C2410C', soft: '#FFEDD5' },
+            espresso: { DEFAULT: '#431407', dark: '#291A11', medium: '#5C4332', muted: '#785E4D' },
+            risk: { low: '#10B981', 'low-bg': '#ECFDF5', medium: '#F59E0B', 'medium-bg': '#FFFBEB', high: '#EF4444', 'high-bg': '#FEF2F2' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF5EE; color: #291A11; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .card-3d { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d:hover { transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-3px); }
+    @keyframes dropFall { 0% { transform: translateY(-18px) scale(0.75); opacity: 0; } 25% { opacity: 0.85; } 85% { transform: translateY(52px) scale(1); opacity: 0.7; } 100% { transform: translateY(58px) scale(0.4); opacity: 0; } }
+    @keyframes rippleExpand { 0% { transform: scale(0.35); opacity: 0.6; } 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes syncOrbit { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } }
+    .water-drop { animation: dropFall 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .water-ripple { animation: rippleExpand 3.4s ease-out infinite; }
+    .sync-orbit { animation: syncOrbit 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-drop, .water-ripple, .sync-orbit { animation: none; }
+      .card-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-canvas text-espresso-dark">
+
+  <header class="sticky top-0 z-40 w-full bg-sand-card/95 backdrop-blur border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../lg-v4-homepage/index.html" class="flex items-center gap-2.5">
+        <div class="sync-orbit w-9 h-9 rounded-lg bg-caramel text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-espresso block leading-none">LoanGuard AI</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-espresso-muted">Consumer Credit Shield</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../lg-v4-homepage/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Home</a>
+        <a href="../lg-v4-analyzer/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Contract Analyzer</a>
+        <a href="../lg-v4-permissions-community/index.html" class="text-caramel font-semibold border-b-2 border-caramel pb-1">Permissions &amp; Signals</a>
+        <a href="../lg-v4-lender-registry/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Lender Check</a>
+        <a href="../lg-v4-dashboard/index.html" class="text-espresso-medium hover:text-caramel transition-colors pb-1">Dashboard</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="../lg-v4-complaint-wizard/index.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-caramel hover:bg-caramel-hover text-white text-xs font-semibold shadow-sm transition-colors">
+          <span>Report Issue</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Left: Interactive Permission Risk Translator -->
+    <section class="card-3d relative overflow-hidden lg:col-span-7 bg-sand-card border border-sand-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="pointer-events-none absolute right-1/3 top-2 w-20 h-20 hidden sm:flex items-center justify-center">
+        <div class="water-drop absolute top-0 w-2.5 h-3.5 rounded-full bg-gradient-to-b from-amber-300/75 to-caramel/60" style="border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;"></div>
+        <div class="water-ripple absolute bottom-2 w-12 h-4 rounded-full border border-caramel/35"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sand-border pb-4">
+        <div>
+          <span class="text-xs font-mono uppercase text-caramel font-semibold">Plain-Words Permission Translator</span>
+          <h1 class="font-display font-extrabold text-2xl text-espresso mt-0.5">What Is This App Asking For?</h1>
+        </div>
+        <div class="px-4 py-2 rounded-2xl bg-risk-high-bg border border-red-200 text-right" id="permBox">
+          <span class="block text-[10px] font-mono uppercase text-espresso-muted">Privacy Risk</span>
+          <span id="permScore" class="font-display font-extrabold text-xl text-risk-high">78 / 100 • HIGH</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <label class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-sand-elevated border border-sand-border cursor-pointer">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-caramel text-[22px] mt-0.5">contacts</span>
+            <div>
+              <p class="font-display font-bold text-sm text-espresso">Phone Contacts</p>
+              <p class="text-xs text-espresso-medium mt-0.5">Allows the app to copy your family and colleague numbers for third-party collection calls.</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-w="34" onchange="calcPerms()" class="perm-chk rounded text-caramel w-5 h-5 mt-1" />
+        </label>
+
+        <label class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-sand-elevated border border-sand-border cursor-pointer">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-caramel text-[22px] mt-0.5">sms</span>
+            <div>
+              <p class="font-display font-bold text-sm text-espresso">SMS &amp; Bank Alerts</p>
+              <p class="text-xs text-espresso-medium mt-0.5">Reads incoming bank alerts, OTPs, and personal messages stored on your device.</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-w="28" onchange="calcPerms()" class="perm-chk rounded text-caramel w-5 h-5 mt-1" />
+        </label>
+
+        <label class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-sand-elevated border border-sand-border cursor-pointer">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-caramel text-[22px] mt-0.5">photo_library</span>
+            <div>
+              <p class="font-display font-bold text-sm text-espresso">Photos &amp; Gallery</p>
+              <p class="text-xs text-espresso-medium mt-0.5">Unnecessary for loan underwriting; high risk of misuse during overdue recovery.</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-w="16" onchange="calcPerms()" class="perm-chk rounded text-caramel w-5 h-5 mt-1" />
+        </label>
+
+        <label class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-sand-elevated border border-sand-border cursor-pointer">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-caramel text-[22px] mt-0.5">location_on</span>
+            <div>
+              <p class="font-display font-bold text-sm text-espresso">Approximate Location</p>
+              <p class="text-xs text-espresso-medium mt-0.5">Standard region check for local lending jurisdiction; low risk when used alone.</p>
+            </div>
+          </div>
+          <input type="checkbox" data-w="8" onchange="calcPerms()" class="perm-chk rounded text-caramel w-5 h-5 mt-1" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Right: Anonymous Community Signals -->
+    <section class="lg:col-span-5 space-y-5">
+      <div class="bg-espresso-dark text-amber-50 rounded-3xl p-6 shadow-xl border border-amber-900/40 space-y-4">
+        <span class="text-xs font-mono uppercase text-amber-300 font-semibold">Community Warning Signals</span>
+        <h2 class="font-display font-extrabold text-xl text-white">Anonymous Borrower Reports</h2>
+        <p class="text-xs text-amber-100/80 leading-relaxed">
+          Tap "I saw this too" when a report matches your experience. All submissions are stripped of personal details.
+        </p>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-white/5 border border-amber-200/15 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-200">Upfront Fee Deduction</span>
+              <span class="font-mono text-[11px] text-amber-100/60">NG • 2h ago</span>
+            </div>
+            <p class="text-xs text-amber-100/85">"App advertised ₦50,000 but disbursed ₦38,000 while demanding full ₦50,000 in 7 days."</p>
+            <button type="button" onclick="voteSignal(this, 42)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/30 text-[11px] font-mono text-amber-200">
+              <span class="material-symbols-outlined text-[14px]">thumb_up</span>
+              <span>I saw this too (42)</span>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-amber-200/15 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-200">Contact-List Messaging</span>
+              <span class="font-mono text-[11px] text-amber-100/60">ZM • 1d ago</span>
+            </div>
+            <p class="text-xs text-amber-100/85">"Automated SMS sent to two saved contacts 12 hours before the due date."</p>
+            <button type="button" onclick="voteSignal(this, 29)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/30 text-[11px] font-mono text-amber-200">
+              <span class="material-symbols-outlined text-[14px]">thumb_up</span>
+              <span>I saw this too (29)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function calcPerms() {
+      let total = 0;
+      document.querySelectorAll('.perm-chk').forEach(el => {
+        if (el.checked) total += Number(el.dataset.w || 0);
+      });
+      const score = Math.min(100, total);
+      const tier = score >= 60 ? 'HIGH' : score >= 30 ? 'MEDIUM' : 'LOW';
+      const box = document.getElementById('permBox');
+      const lbl = document.getElementById('permScore');
+      lbl.textContent = `${score} / 100 • ${tier}`;
+      if (score >= 60) {
+        box.className = 'px-4 py-2 rounded-2xl bg-risk-high-bg border border-red-200 text-right';
+        lbl.className = 'font-display font-extrabold text-xl text-risk-high';
+      } else if (score >= 30) {
+        box.className = 'px-4 py-2 rounded-2xl bg-risk-medium-bg border border-amber-200 text-right';
+        lbl.className = 'font-display font-extrabold text-xl text-amber-700';
+      } else {
+        box.className = 'px-4 py-2 rounded-2xl bg-risk-low-bg border border-emerald-200 text-right';
+        lbl.className = 'font-display font-extrabold text-xl text-emerald-700';
+      }
+    }
+    function voteSignal(btn, base) {
+      if (btn.dataset.voted) return;
+      btn.dataset.voted = '1';
+      btn.querySelector('span:last-child').textContent = `I saw this too (${base + 1})`;
+      btn.classList.add('bg-amber-400', 'text-espresso-dark');
+    }
+    calcPerms();
+  </script>
+</body>
+</html>
