@@ -4,8 +4,7 @@ import type {
   RouteId,
   UserSession,
 } from '../types/loanguard';
-import type { AuthResult } from '../lib/auth/demoAccount';
-import type { AuthBackend, SignUpInput } from '../hooks/useAuth';
+import type { AuthBackend } from '../hooks/useAuth';
 import type { Workspace } from '../hooks/useWorkspace';
 import { AnalyzerPage } from '../pages/AnalyzerPage';
 import { AssistantPage } from '../pages/AssistantPage';
@@ -16,17 +15,18 @@ import { HomePage } from '../pages/HomePage';
 import { InsightsPage } from '../pages/InsightsPage';
 import { MethodPage } from '../pages/MethodPage';
 import { PermissionsPage } from '../pages/PermissionsPage';
+import { ProfilePage } from '../pages/ProfilePage';
 import { RegistryPage } from '../pages/RegistryPage';
 import { SettingsPage } from '../pages/SettingsPage';
+import type { ProfilePatch } from '../lib/supabase/db';
 
 interface AppRoutesProps {
   page: PageId;
   session: UserSession;
   backend: AuthBackend;
   workspace: Workspace;
-  onSignIn: (email: string, password: string) => Promise<AuthResult>;
-  onSignUp: (input: SignUpInput) => Promise<AuthResult>;
   onSignOut: () => Promise<void>;
+  onUpdateProfile: (patch: ProfilePatch) => Promise<void>;
   onNavigate: (page: RouteId) => void;
 }
 
@@ -36,28 +36,36 @@ export const AppRoutes: React.FC<AppRoutesProps> = ({
   session,
   backend,
   workspace,
-  onSignIn,
-  onSignUp,
   onSignOut,
+  onUpdateProfile,
   onNavigate,
 }) => {
   switch (page) {
     case 'home':
       return <HomePage onNavigate={onNavigate} />;
 
+    case 'profile':
+      return (
+        <ProfilePage
+          session={session}
+          backend={backend}
+          auditRecords={workspace.auditRecords}
+          onUpdateProfile={onUpdateProfile}
+          onSignOut={onSignOut}
+          onNavigate={onNavigate}
+        />
+      );
+
     case 'settings':
       return (
         <SettingsPage
           session={session}
-          backend={backend}
           privacy={workspace.privacy}
           auditRecords={workspace.auditRecords}
           jurisdiction={workspace.defaultJurisdiction}
           dialect={workspace.defaultDialect}
           onChangeJurisdiction={workspace.changeJurisdiction}
           onChangeDialect={workspace.changeDialect}
-          onSignIn={onSignIn}
-          onSignUp={onSignUp}
           onSignOut={onSignOut}
           onUpdatePrivacy={workspace.updatePrivacy}
           onClearHistory={workspace.clearHistory}

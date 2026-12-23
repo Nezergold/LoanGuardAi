@@ -168,9 +168,8 @@ export default function App() {
               session={session}
               backend={backend}
               workspace={workspace}
-              onSignIn={signIn}
-              onSignUp={signUp}
               onSignOut={signOut}
+              onUpdateProfile={updateProfile}
               onNavigate={navigate}
             />
           )}

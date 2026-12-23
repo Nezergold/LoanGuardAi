@@ -74,7 +74,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : 'text-espresso-medium hover:text-caramel hover:bg-sand-elevated/70'
                 }`}
               >
-                {item.id === 'settings' && signedInUser ? signedInUser : item.label}
+                {item.group.includes('profile') && signedInUser
+                  ? signedInUser
+                  : item.label}
                 {active && (
                   <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-transparent via-caramel to-transparent" />
                 )}
@@ -85,6 +87,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Actions */}
         <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleGo('settings')}
+            aria-label="Settings"
+            title="Settings"
+            className="hidden sm:inline-flex p-2 rounded-xl border border-sand-border bg-sand-elevated text-espresso hover:text-caramel transition-colors"
+          >
+            <span className="material-symbols-outlined text-[20px]">tune</span>
+          </button>
+
           <button
             type="button"
             onClick={() => handleGo('analyzer')}

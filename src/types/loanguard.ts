@@ -9,6 +9,7 @@ export type PageId =
   | 'insights'
   | 'faq'
   | 'method'
+  | 'profile'
   | 'settings';
 
 /** Every screen the app can show: a product page or the sign-in page. */

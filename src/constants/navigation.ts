@@ -12,7 +12,7 @@ export interface NavItem {
 
 export const TOP_NAV: NavItem[] = [
   { id: 'home', label: 'Welcome', group: ['home'] },
-  { id: 'settings', label: 'Account', group: ['settings'] },
+  { id: 'profile', label: 'Account', group: ['profile', 'settings'] },
   { id: 'analyzer', label: 'Analyzer', group: ['analyzer', 'permissions'] },
   { id: 'dashboard', label: 'Ledger', group: ['dashboard', 'registry'] },
   { id: 'assistant', label: 'Rights & Filing', group: ['assistant', 'complaint', 'faq'] },
@@ -27,16 +27,17 @@ export interface FlowStep {
 
 export const FLOW_STEPS: FlowStep[] = [
   { id: 'home', title: 'Welcome', menuLabel: '1. Welcome' },
-  { id: 'settings', title: 'Sign In & Account', menuLabel: '2. Sign In / Account' },
-  { id: 'analyzer', title: 'Contract Check', menuLabel: '3. Contract Check' },
-  { id: 'permissions', title: 'App Permissions', menuLabel: '4. App Permissions' },
-  { id: 'dashboard', title: 'Audit Ledger', menuLabel: '5. Audit Ledger' },
-  { id: 'registry', title: 'Lender Directory', menuLabel: '6. Lenders & Reports' },
-  { id: 'insights', title: 'Market Trends', menuLabel: '7. Market Trends' },
-  { id: 'assistant', title: 'Regulatory Rights', menuLabel: '8. Regulatory Rights' },
-  { id: 'complaint', title: 'Complaint Builder', menuLabel: '9. Complaint Draft' },
-  { id: 'faq', title: 'Help & FAQ', menuLabel: '10. Help & FAQ' },
-  { id: 'method', title: 'How the Check Works', menuLabel: '11. Scoring Method' },
+  { id: 'profile', title: 'Your Profile', menuLabel: '2. Profile' },
+  { id: 'settings', title: 'Settings', menuLabel: '3. Settings' },
+  { id: 'analyzer', title: 'Contract Check', menuLabel: '4. Contract Check' },
+  { id: 'permissions', title: 'App Permissions', menuLabel: '5. App Permissions' },
+  { id: 'dashboard', title: 'Audit Ledger', menuLabel: '6. Audit Ledger' },
+  { id: 'registry', title: 'Lender Directory', menuLabel: '7. Lenders & Reports' },
+  { id: 'insights', title: 'Market Trends', menuLabel: '8. Market Trends' },
+  { id: 'assistant', title: 'Regulatory Rights', menuLabel: '9. Regulatory Rights' },
+  { id: 'complaint', title: 'Complaint Builder', menuLabel: '10. Complaint Draft' },
+  { id: 'faq', title: 'Help & FAQ', menuLabel: '11. Help & FAQ' },
+  { id: 'method', title: 'How the Check Works', menuLabel: '12. Scoring Method' },
 ];
 
 export const PAGE_ORDER: PageId[] = FLOW_STEPS.map((step) => step.id);
@@ -48,6 +49,7 @@ export const PAGE_TITLES: Record<PageId, string> = FLOW_STEPS.reduce(
 
 /** Every page except the welcome page and the method page needs a session. */
 export const PROTECTED_PAGES: readonly PageId[] = [
+  'profile',
   'settings',
   'analyzer',
   'permissions',
@@ -70,10 +72,10 @@ export function isProtectedRoute(route: RouteId): route is PageId {
 
 /**
  * Page to open after a successful sign-in or sign-up.
- * The account page has no content for a new session, so it opens the ledger.
+ * A guest who asked for a page returns to it; everyone else opens the ledger.
  */
 export function pageAfterSignIn(page: PageId | null): PageId {
-  if (!page || page === 'settings' || !isProtectedPage(page)) {
+  if (!page || !isProtectedPage(page)) {
     return 'dashboard';
   }
   return page;
@@ -82,7 +84,8 @@ export function pageAfterSignIn(page: PageId | null): PageId {
 export const FOOTER_LINKS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Welcome' },
   { id: 'method', label: 'Method' },
-  { id: 'settings', label: 'Account' },
+  { id: 'profile', label: 'Profile' },
+  { id: 'settings', label: 'Settings' },
   { id: 'analyzer', label: 'Analyzer' },
   { id: 'permissions', label: 'Permissions' },
   { id: 'dashboard', label: 'Ledger' },
